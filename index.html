@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Praha ↔ Jakarta</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: #111;
+        color: white;
+    }
+
+    .half {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .prague {
+        background: #1e3a5f;
+    }
+
+    .jakarta {
+        background: #5f2b1e;
+    }
+
+    .city {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        opacity: 0.9;
+    }
+
+    .time {
+        font-size: 5rem;
+        font-weight: bold;
+    }
+
+    .date {
+        margin-top: 10px;
+        font-size: 1.2rem;
+        opacity: 0.8;
+    }
+
+    .info {
+        position: fixed;
+        bottom: 10px;
+        width: 100%;
+        text-align: center;
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+
+    @media (max-width: 600px) {
+        .time {
+            font-size: 3.5rem;
+        }
+
+        .city {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="half prague">
+    <div class="city">🇨🇿 Praha</div>
+    <div class="time" id="prague-time"></div>
+    <div class="date" id="prague-date"></div>
+</div>
+
+<div class="half jakarta">
+    <div class="city">🇮🇩 Jakarta / Jáva</div>
+    <div class="time" id="jakarta-time"></div>
+    <div class="date" id="jakarta-date"></div>
+</div>
+
+<div class="info">
+    Časový rozdíl: Jáva je o +5 hodin napřed oproti Praze (během letního času)
+</div>
+
+<script>
+function updateTimes() {
+    const now = new Date();
+
+    const pragueOptions = {
+        timeZone: 'Europe/Prague',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    };
+
+    const dateOptions = {
+        timeZone: 'Europe/Prague',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+    };
+
+    const jakartaOptions = {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    };
+
+    const jakartaDateOptions = {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+    };
+
+    document.getElementById('prague-time').textContent =
+        now.toLocaleTimeString('cs-CZ', pragueOptions);
+
+    document.getElementById('prague-date').textContent =
+        now.toLocaleDateString('cs-CZ', dateOptions);
+
+    document.getElementById('jakarta-time').textContent =
+        now.toLocaleTimeString('cs-CZ', jakartaOptions);
+
+    document.getElementById('jakarta-date').textContent =
+        now.toLocaleDateString('cs-CZ', jakartaDateOptions);
+}
+
+updateTimes();
+setInterval(updateTimes, 1000);
+</script>
+
+</body>
+</html>
